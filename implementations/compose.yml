@@ -7,6 +7,13 @@ services:
     image: mavennet/mavennet-vc-cli:latest
     volumes:
       - ../tests:/tests
+  OdalNode:
+    image: ghcr.io/odal-node/vc-jose-cose-suite:latest
+    # The image runs as uid 65532, which cannot write into a tests/ directory
+    # that another user checked out.
+    user: root
+    volumes:
+      - ../tests:/tests
   Tradeverifyd:
     image: ghcr.io/tradeverifyd/vc-jose-cose-test-suite:latest
     volumes:
